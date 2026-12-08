@@ -1,0 +1,42 @@
+@model List<Room>
+@{
+    var search = (SearchVm)ViewBag.Search;
+    ViewData["Title"] = "Available rooms";
+}
+
+<h1 class="h3 mb-3">Available rooms</h1>
+<section class="panel mb-4">
+    <partial name="_SearchForm" model="search" />
+</section>
+
+@if (ViewBag.Error is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+else if (Model.Count == 0)
+{
+    <div class="alert alert-warning">No rooms are free for those dates and that guest count. Try different dates or fewer guests.</div>
+}
+else
+{
+    <p class="text-secondary">@Model.Count room@(Model.Count == 1 ? "" : "s") free · @ViewBag.Nights night@(ViewBag.Nights == 1 ? "" : "s")</p>
+    <div class="row g-3">
+        @foreach (var room in Model)
+        {
+            var total = room.PricePerNight * (int)ViewBag.Nights;
+            <div class="col-12 col-md-6">
+                <article class="room-card">
+                    <div class="d-flex justify-content-between align-items-start gap-2">
+                        <h2 class="h5 mb-1">@room.Name</h2>
+                        <span class="badge badge-type">@room.Type</span>
+                    </div>
+                    <p class="text-secondary mb-2">Sleeps @room.Capacity</p>
+                    <p>@room.Description</p>
+                    <p class="price mb-1">₹@room.PricePerNight.ToString("N0") <span class="fs-6 fw-normal text-secondary">/ night</span></p>
+                    <p class="mb-3">₹@total.ToString("N0") for this stay</p>
+                    <a class="btn btn-gold" asp-action="Book" asp-route-id="@room.Id" asp-route-checkIn="@search.CheckIn.ToString("yyyy-MM-dd")" asp-route-checkOut="@search.CheckOut.ToString("yyyy-MM-dd")" asp-route-guests="@search.Guests">Book this room</a>
+                </article>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,14 @@
+﻿@model SearchVm
+@{
+    ViewData["Title"] = "Find a room";
+}
+
+<section class="hero mb-4">
+    <h1>Stay at Riverview</h1>
+    <p class="mb-0">Search open rooms by date, then book in a minute. No account needed.</p>
+</section>
+
+<section class="panel">
+    <h2 class="h5 mb-3">When are you staying?</h2>
+    <partial name="_SearchForm" model="Model" />
+</section>

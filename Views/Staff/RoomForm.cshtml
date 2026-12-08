@@ -1,0 +1,53 @@
+@model Room
+@{
+    var editing = Model.Id != 0;
+    ViewData["Title"] = editing ? "Edit room" : "Add room";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-7">
+        <section class="panel">
+            <h1 class="h3 mb-3">@(editing ? "Edit room" : "Add room")</h1>
+            <form asp-action="@(editing ? "EditRoom" : "CreateRoom")" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+                @if (editing)
+                {
+                    <input type="hidden" asp-for="Id" />
+                }
+                <div class="mb-3">
+                    <label class="form-label" asp-for="Name"></label>
+                    <input class="form-control" asp-for="Name" />
+                    <span class="text-danger" asp-validation-for="Name"></span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" asp-for="Type"></label>
+                    <select class="form-select" asp-for="Type" asp-items="@(new SelectList(RoomTypes.All))"></select>
+                    <span class="text-danger" asp-validation-for="Type"></span>
+                </div>
+                <div class="row">
+                    <div class="col-12 col-md-6 mb-3">
+                        <label class="form-label" asp-for="PricePerNight">Price per night (₹)</label>
+                        <input class="form-control" asp-for="PricePerNight" />
+                        <span class="text-danger" asp-validation-for="PricePerNight"></span>
+                    </div>
+                    <div class="col-12 col-md-6 mb-3">
+                        <label class="form-label" asp-for="Capacity">Sleeps</label>
+                        <input class="form-control" asp-for="Capacity" />
+                        <span class="text-danger" asp-validation-for="Capacity"></span>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" asp-for="Description"></label>
+                    <textarea class="form-control" asp-for="Description" rows="3"></textarea>
+                    <span class="text-danger" asp-validation-for="Description"></span>
+                </div>
+                <div class="form-check mb-3">
+                    <input class="form-check-input" asp-for="IsActive" />
+                    <label class="form-check-label" asp-for="IsActive">Active (shown to guests)</label>
+                </div>
+                <button type="submit" class="btn btn-gold">Save</button>
+                <a class="btn btn-link" asp-action="Rooms">Cancel</a>
+            </form>
+        </section>
+    </div>
+</div>

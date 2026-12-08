@@ -1,0 +1,83 @@
+:root {
+  --ink: #1c2430;
+  --gold: #9a7040;
+  --paper: #f6f3ee;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.navbar {
+  background: var(--ink);
+}
+
+.navbar-brand {
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+.hero {
+  background: var(--ink);
+  color: #f6f3ee;
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+}
+
+.hero h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.4rem;
+}
+
+.panel {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 1px 4px rgba(28, 36, 48, 0.08);
+}
+
+.room-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem;
+  height: 100%;
+  box-shadow: 0 1px 4px rgba(28, 36, 48, 0.08);
+}
+
+.price {
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+.btn-gold {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #fff;
+}
+
+.btn-gold:hover {
+  background: #7d5b32;
+  border-color: #7d5b32;
+  color: #fff;
+}
+
+.badge-type {
+  background: #efe6d8;
+  color: #6d522c;
+  font-weight: 600;
+}
+
+footer {
+  border-top: 1px solid #e4ddd2;
+  color: #6b7280;
+  padding: 1rem 0 1.5rem;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 768px) {
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+}

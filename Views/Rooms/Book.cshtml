@@ -1,0 +1,45 @@
+@model BookVm
+@{
+    ViewData["Title"] = "Book " + Model.RoomName;
+}
+
+<h1 class="h3 mb-3">Book @Model.RoomName</h1>
+<div class="row g-4">
+    <div class="col-12 col-lg-5">
+        <section class="panel">
+            <span class="badge badge-type">@Model.RoomType</span>
+            <p class="mt-3 mb-1">@Model.CheckIn.ToString("dd MMM yyyy") → @Model.CheckOut.ToString("dd MMM yyyy")</p>
+            <p class="mb-1">@Model.Nights night@(Model.Nights == 1 ? "" : "s") · @Model.Guests guest@(Model.Guests == 1 ? "" : "s") · sleeps @Model.Capacity</p>
+            <p class="price mb-0">₹@Model.Total.ToString("N0")</p>
+            <p class="text-secondary mb-0">₹@Model.PricePerNight.ToString("N0") per night</p>
+        </section>
+    </div>
+    <div class="col-12 col-lg-7">
+        <section class="panel">
+            <form asp-action="Book" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+                <input type="hidden" asp-for="RoomId" />
+                <input type="hidden" name="CheckIn" value="@Model.CheckIn.ToString("yyyy-MM-dd")" />
+                <input type="hidden" name="CheckOut" value="@Model.CheckOut.ToString("yyyy-MM-dd")" />
+                <input type="hidden" asp-for="Guests" />
+                <div class="mb-3">
+                    <label class="form-label" asp-for="GuestName"></label>
+                    <input class="form-control" asp-for="GuestName" />
+                    <span class="text-danger" asp-validation-for="GuestName"></span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" asp-for="Email"></label>
+                    <input class="form-control" asp-for="Email" />
+                    <span class="text-danger" asp-validation-for="Email"></span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" asp-for="Phone"></label>
+                    <input class="form-control" asp-for="Phone" />
+                    <span class="text-danger" asp-validation-for="Phone"></span>
+                </div>
+                <button type="submit" class="btn btn-gold">Confirm booking</button>
+                <a class="btn btn-link" asp-action="Index" asp-route-checkIn="@Model.CheckIn.ToString("yyyy-MM-dd")" asp-route-checkOut="@Model.CheckOut.ToString("yyyy-MM-dd")" asp-route-guests="@Model.Guests">Back</a>
+            </form>
+        </section>
+    </div>
+</div>

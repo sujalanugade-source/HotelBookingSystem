@@ -1,0 +1,56 @@
+@model List<Booking>
+@{
+    ViewData["Title"] = "Bookings";
+}
+
+<h1 class="h3 mb-3">Bookings</h1>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-secondary">No bookings yet.</div>
+}
+else
+{
+    <div class="panel p-0">
+        <div class="table-responsive">
+            <table class="table mb-0 align-middle">
+                <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Guest</th>
+                        <th>Room</th>
+                        <th>Dates</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var booking in Model)
+                    {
+                        <tr>
+                            <td>@booking.Reference</td>
+                            <td>
+                                @booking.GuestName<br />
+                                <span class="text-secondary small">@booking.Email · @booking.Phone</span>
+                            </td>
+                            <td>@booking.Room?.Name</td>
+                            <td>@booking.CheckIn.ToString("dd MMM") → @booking.CheckOut.ToString("dd MMM yyyy")<br /><span class="text-secondary small">@booking.Guests guests</span></td>
+                            <td>₹@booking.TotalAmount.ToString("N0")</td>
+                            <td>@booking.Status</td>
+                            <td>
+                                @if (booking.Status == BookingStatus.Confirmed)
+                                {
+                                    <form asp-action="CancelBooking" method="post">
+                                        <input type="hidden" name="id" value="@booking.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

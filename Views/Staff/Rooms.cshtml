@@ -1,0 +1,48 @@
+@model List<Room>
+@{
+    ViewData["Title"] = "Manage rooms";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">Rooms</h1>
+    <a class="btn btn-gold" asp-action="CreateRoom">Add room</a>
+</div>
+
+<div class="panel p-0">
+    <div class="table-responsive">
+        <table class="table mb-0 align-middle">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Price / night</th>
+                    <th>Sleeps</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var room in Model)
+                {
+                    <tr>
+                        <td>@room.Name</td>
+                        <td>@room.Type</td>
+                        <td>₹@room.PricePerNight.ToString("N0")</td>
+                        <td>@room.Capacity</td>
+                        <td>@(room.IsActive ? "Active" : "Inactive")</td>
+                        <td class="text-nowrap">
+                            <a asp-action="EditRoom" asp-route-id="@room.Id">Edit</a>
+                            @if (room.IsActive)
+                            {
+                                <form asp-action="DeactivateRoom" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@room.Id" />
+                                    <button type="submit" class="btn btn-link btn-sm text-danger">Deactivate</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

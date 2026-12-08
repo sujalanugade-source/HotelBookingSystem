@@ -1,0 +1,15 @@
+@model Booking
+@{
+    ViewData["Title"] = "Booking confirmed";
+}
+
+<section class="panel">
+    <h1 class="h3">Booking confirmed</h1>
+    <p class="lead">Reference <strong>@Model.Reference</strong></p>
+    <p class="mb-1">@Model.Room?.Name (@Model.Room?.Type)</p>
+    <p class="mb-1">@Model.GuestName · @Model.Email · @Model.Phone</p>
+    <p class="mb-1">@Model.CheckIn.ToString("dd MMM yyyy") → @Model.CheckOut.ToString("dd MMM yyyy") · @Model.Guests guest@(Model.Guests == 1 ? "" : "s")</p>
+    <p class="price">₹@Model.TotalAmount.ToString("N0")</p>
+    <p class="text-secondary">Status: @Model.Status. Keep the reference if you need to ask the hotel about this stay.</p>
+    <a class="btn btn-gold" asp-controller="Home" asp-action="Index">Book another room</a>
+</section>
